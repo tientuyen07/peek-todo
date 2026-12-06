@@ -1,66 +1,73 @@
-# PeekTodo – nhắc việc nổi trên màn hình
+# PeekTodo — a floating reminder panel for your desktop
 
-App nhắc việc nhỏ, chạy được trên **Ubuntu** và **macOS**:
+A small always-on-top to-do list that runs on **Ubuntu** and **macOS**:
 
-- Luôn nổi trên mọi cửa sổ, hiện trên mọi workspace/Space, không chiếm chỗ trên dock.
-- Danh sách việc bị **làm mờ** ngay khi chuột rời cửa sổ, rê chuột vào thì hiện rõ. Có thể chọn chỉ hiện rõ **việc đang trỏ chuột** (menu ⋮ → *Chỉ hiện rõ việc đang trỏ chuột*).
-- **Định dạng chữ**: bôi đen chữ khi thêm/sửa việc sẽ hiện thanh định dạng nổi (đậm, nghiêng, gạch chân, gạch ngang, tô sáng 4 màu, màu chữ, xoá định dạng).
-- Giao diện tiếng Việt hoặc tiếng Anh (menu ⋮ → *Ngôn ngữ / Language*).
-- Kéo mép/góc cửa sổ (hoặc góc chấm ở dưới phải) để đổi kích thước tuỳ ý.
-- Dữ liệu lưu trong SQLite: `~/.local/share/peektodo/peektodo.db` (Linux) hoặc `~/Library/Application Support/peektodo/peektodo.db` (macOS, qua `XDG_DATA_HOME`).
+- Floats above every other window, shows on every workspace/Space, and takes no room in the dock.
+- The task list **blurs** as soon as the pointer leaves the card and sharpens when it comes back. You can instead reveal **only the task under the pointer** (⋮ menu → *Reveal only the task under the pointer*).
+- **Rich text**: select text while adding or editing a task and a floating format bar appears (bold, italic, underline, strikethrough, four highlight colours, text colour, clear formatting).
+- UI in Vietnamese or English (⋮ menu → *Language*).
+- Drag the edges or corners (or the dotted grip in the bottom-right) to resize freely.
+- Data lives in SQLite: `~/.local/share/peektodo/peektodo.db` on Linux, `~/Library/Application Support/peektodo/peektodo.db` on macOS (honours `XDG_DATA_HOME`).
 
-## Chạy / cài đặt
+## Running and installing
 
 ### Ubuntu
 
-Chỉ cần Python 3 + PyQt5 (`sudo apt install python3-pyqt5`, Ubuntu thường có sẵn).
+All you need is Python 3 and PyQt5 (`sudo apt install python3-pyqt5` — usually already installed on Ubuntu).
 
 ```bash
-python3 peektodo.py                 # chạy thử
-python3 peektodo.py --install       # thêm vào menu ứng dụng + tự chạy khi đăng nhập
+python3 peektodo.py                 # try it
+python3 peektodo.py --install       # add an app-menu launcher + start at login
 python3 peektodo.py --install --no-autostart
-python3 peektodo.py --uninstall     # gỡ shortcut/autostart, giữ nguyên dữ liệu
+python3 peektodo.py --uninstall     # remove launcher/autostart, keep your data
 ```
 
 ### macOS
 
-Cần Python 3.9+ và PyQt5 (wheel arm64 có sẵn trên PyPI) cùng PyObjC để bám vào Cocoa:
+Requires Python 3.9+ with PyQt5 (an arm64 wheel is on PyPI) plus PyObjC to talk to Cocoa:
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install "PyQt5>=5.15,<6" pyobjc-framework-Cocoa
-python peektodo.py                  # chạy thử
-python peektodo.py --install        # tạo ~/Applications/PeekTodo.app + tự chạy khi đăng nhập
-python peektodo.py --uninstall      # gỡ .app và Login Item, giữ nguyên dữ liệu
+python peektodo.py                  # try it
+python peektodo.py --install        # build ~/Applications/PeekTodo.app + start at login
+python peektodo.py --uninstall      # remove the .app and the login item, keep your data
 ```
 
-Trên macOS app chạy dạng **menu-bar app** (không có icon trên Dock, không hiện trong Cmd-Tab): biểu tượng nằm ở góc trên phải thanh menu, bấm để ẩn/hiện cửa sổ.
+On macOS the app is a **menu-bar app**: no Dock icon, absent from Cmd-Tab, and its icon sits at the
+right end of the menu bar — click it to show or hide the window.
 
-Chạy lại app khi đang mở sẽ chỉ đưa cửa sổ lên trước, không mở thêm bản thứ hai.
+Launching it again while it is already running only brings the existing window to the front; a second
+copy is never started.
 
-## Sử dụng
+## Using it
 
-| Thao tác | Cách làm |
+| Action | How |
 |---|---|
-| Thêm việc | Gõ vào ô dưới cùng, Enter (`Ctrl+N` / `⌘N` để focus, `Shift+Enter` xuống dòng) |
-| Đánh dấu xong | Bấm vòng tròn bên trái |
-| Sửa | Nhấp đúp vào việc. Enter hoặc click ra chỗ khác để lưu, Esc để huỷ |
-| Định dạng chữ | Khi thêm/sửa: bôi đen chữ → thanh định dạng hiện phía trên; hoặc chuột phải → *Tô sáng* / *Màu chữ* / *Xoá định dạng*. Phím tắt: `Ctrl/⌘+B` đậm, `Ctrl/⌘+I` nghiêng, `Ctrl/⌘+U` gạch chân, `Ctrl/⌘+Shift+S` gạch ngang, `Ctrl/⌘+H` tô vàng |
-| Xoá | Nút × khi rê chuột vào việc |
-| Đổi thứ tự | Nhấn giữ việc rồi kéo lên/xuống, thả để đặt (`Esc` để huỷ; kéo sát mép để tự cuộn). Hoặc chuột phải → *Chuyển lên/xuống* |
-| Đặt giờ nhắc | Chuột phải vào việc → *Nhắc lúc* |
-| Di chuyển cửa sổ | Kéo tiêu đề hoặc chỗ trống |
-| Cỡ chữ | `Ctrl/⌘` + lăn chuột, `Ctrl/⌘` `+`/`-`/`0` |
-| Tuỳ chọn | Nút ⋮ hoặc chuột phải vào tiêu đề: mức làm mờ, chỉ hiện rõ việc đang trỏ chuột, độ trong suốt, giao diện (Tối/Sáng/Giấy nhớ vàng), cỡ chữ, ngôn ngữ, ẩn việc đã xong, luôn nổi trên cùng, hiện trên mọi workspace, khởi động cùng máy, thoát |
+| Add a task | Type in the bottom field and press Enter (`Ctrl+N` / `⌘N` to focus, `Shift+Enter` for a new line) |
+| Mark done | Click the circle on the left |
+| Edit | Double-click the task. Enter or a click elsewhere saves, Esc cancels |
+| Format text | While adding/editing: select text → the format bar appears above; or right-click → *Highlight* / *Text color* / *Clear formatting*. Shortcuts: `Ctrl/⌘+B` bold, `Ctrl/⌘+I` italic, `Ctrl/⌘+U` underline, `Ctrl/⌘+Shift+S` strikethrough, `Ctrl/⌘+H` yellow highlight |
+| Delete | The × button that appears when you hover the task |
+| Reorder | Press and hold a task, drag up or down, release to drop (`Esc` cancels; dragging near an edge auto-scrolls). Or right-click → *Move up/down* |
+| Set a reminder | Right-click the task → *Remind me* |
+| Move the window | Drag the title or any empty space |
+| Font size | `Ctrl/⌘` + mouse wheel, or `Ctrl/⌘` `+`/`-`/`0` |
+| Options | The ⋮ button, or right-click the title: blur strength, reveal-only-hovered, transparency, theme (Dark/Light/Yellow sticky note), font size, language, hide completed, always on top, show on all workspaces, start at login, quit |
 
-Đến giờ nhắc: hiện thông báo của hệ thống (GNOME Notification trên Ubuntu, Notification Centre trên macOS), chấm trên tiêu đề và giờ nhắc của việc chuyển màu đỏ.
+When a reminder comes due the app shows a system notification (GNOME Notifications on Ubuntu,
+Notification Centre on macOS), puts a dot on the title, and turns the task's reminder time red.
 
-## Ghi chú
+## Notes
 
-- **Ubuntu/Wayland**: app tự chạy qua XWayland vì GNOME chỉ cho cửa sổ X11 "luôn nổi trên cùng".
-- **macOS**: `Qt.Tool` (cách giữ cửa sổ khỏi dock trên Ubuntu) lại là panel tự ẩn khi click sang app khác, nên bản macOS dùng cửa sổ không viền + `NSApplicationActivationPolicyAccessory` và tự bật `CanJoinAllSpaces`. Phần này nằm trong `peektodo_mac.py`; thiếu PyObjC thì app vẫn chạy, chỉ mất thông báo cửa sổ nổi và Login Item.
-- **Rê chuột khi đang làm việc ở app khác**: trên macOS cửa sổ không phải app đang focus **không nhận** enter event, nên việc đọc danh sách dựa vào vòng quét con trỏ (`pointer_poll_supported()`), chạy trên X11 và macOS, tắt trên Wayland/offscreen.
-- Biểu tượng ở khay hệ thống / thanh menu dùng để ẩn/hiện cửa sổ.
-- **Viền 7px để kéo giãn**: trên macOS, vùng trong suốt hoàn toàn của cửa sổ layered bị **click xuyên qua** — bấm vào viền là app phía sau nhận click, kéo viền không giãn được. `paintEvent` vì thế tô vành viền bằng alpha 1/255: không nhìn thấy, nhưng vẫn nhận chuột. Chỉ vành viền được tô nên góc bo và bóng đổ giữ nguyên; trên Linux không tô gì.
-- **Thông báo trên macOS**: `NSUserNotification` vẫn còn trong AppKit nhưng macOS hiện tại không hiển thị nó nữa (đối tượng vào `deliveredNotifications` với `presented = false`, không có banner). `UNUserNotificationCenter` thì cần một `.app` bundle thật — chạy bằng Python trần sẽ ném `bundleProxyForCurrentProcess is nil`. Vì vậy `notify()` dùng `osascript` (`display notification`) và tự escape dấu `"`/`\` trong nội dung việc; nếu `osascript` lỗi thì rơi về balloon của tray.
-- Chạy test: `python3 -m unittest discover -s tests` (Linux/macOS, dùng Qt offscreen).
+- **Ubuntu/Wayland**: the app runs through XWayland, because GNOME only honours "always on top" for X11 windows.
+- **macOS**: `Qt.Tool` — the trick that keeps the window off the dock on Ubuntu — is a panel that hides itself as soon as you click another app, so the macOS build uses a frameless window plus `NSApplicationActivationPolicyAccessory` and enables `CanJoinAllSpaces` on its own. That code lives in `peektodo_mac.py`; without PyObjC the app still runs, it just loses the floating-window and login-item behaviour.
+- **Hovering while another app has focus**: on macOS a window that is not focused receives **no** enter event, so bluntly reading the list on hover relies on a pointer poll (`pointer_poll_supported()`), which runs on X11 and macOS and stays off on Wayland/offscreen.
+- The system-tray / menu-bar icon shows and hides the window.
+- **The 7px resize border**: on macOS a fully transparent region of a layered window is **click-through** — pressing the border activates the app behind the card and a border drag never resizes. `paintEvent` therefore paints the border ring at alpha 1/255: invisible, but it accepts the mouse. Only the ring is painted, so the rounded corners and drop shadow stay intact; nothing extra is painted on Linux.
+- **Notifications on macOS**: `NSUserNotification` still exists in AppKit, but current macOS no longer presents it (the object lands in `deliveredNotifications` with `presented = false` and no banner appears). `UNUserNotificationCenter` needs a real `.app` bundle — plain Python raises `bundleProxyForCurrentProcess is nil`. So `notify()` shells out to `osascript` (`display notification`) and escapes `"` and `\` in the task text itself; if `osascript` fails it falls back to the tray balloon.
+- Tests: `python3 -m unittest discover -s tests` (Linux/macOS, uses the Qt offscreen platform).
+
+---
+
+Vietnamese: [README.vi.md](README.vi.md)
